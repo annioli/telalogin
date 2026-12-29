@@ -39,6 +39,55 @@ dialog{width:min(510px,94vw);color:inherit;padding:24px;max-height:90dvh;overflo
 @media(max-width:850px){.split{grid-template-columns:100%}.stats,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art{right:0;width:255px}.banner button{display:none}.banner{cursor:pointer}.desktop{display:none}.chart svg{min-height:155px}}
 @media(max-width:570px){.two{grid-template-columns:100%}main{padding:18px 13px 50px}.card{padding:15px}.stats,.grid,.split{gap:10px;margin-top:12px}.stat{padding:12px}.stat .pair{font-size:12px;gap:4px}.stat strong{font-size:19px}.gem{width:23px;height:23px;border-radius:7px}.gem svg{width:14px}.banner{padding:17px;margin-top:14px}.banner h2{font-size:17px}.banner p{max-width:100%;font-size:12px}.art{width:200px;right:-50px}.scroll{margin:12px -14px -9px}.hide-sm{display:none}h1{font-size:24px}header{height:60px}.period{flex:1;max-width:100%;font-size:12px;padding:10px 5px}.row{gap:6px}.stat small{font-size:11px}.tabs{gap:0}.tabs button{padding:12px 8px}.stat .gem{display:none}}
 @media(max-width:570px){.filterbar{width:100%}.period:last-child{flex:1.25}.banner p{font-size:11px}}
+dialog:has(#review){padding:0;width:min(1060px,96vw);max-width:96vw;max-height:96dvh;scrollbar-width:thin;background:var(--field)}
+dialog:has(#review)::backdrop{backdrop-filter:none;background:#01040bc4}
+body:has(dialog[open] #review){overflow:hidden}
+#review{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);font-size:13px}
+#review [hidden]{display:none}
+#review button{margin:0}
+#review h2{font-size:20px}
+#review .left{min-width:0;padding:20px 28px 24px}
+#review .right{background:var(--panel);border-left:1px solid var(--line);padding:24px;min-width:0}
+.right>div{position:sticky;top:20px}
+.right strong{color:var(--mut);font-size:11px;letter-spacing:1px}
+.right p{font-size:12px;margin-top:13px;line-height:1.6}
+#rp{background:white;color:#18233a;border-radius:11px;padding:16px 19px;margin-top:14px}
+#review .modes{display:flex;margin:15px 0 22px;gap:4px}
+#review .modes button{border:0;background:none;color:var(--mut)}
+#review .modes button[aria-pressed=true]{background:#407fff16;color:var(--text)}
+#review .stars{display:flex;margin-top:6px}
+#review .stars button{color:#ffac20;font-size:23px;padding:0 2px;border:none;background:none}
+#review .stars button[aria-pressed=false]{color:var(--mut)}
+#review input,#review textarea{background:transparent}
+#review textarea{min-height:78px;width:100%;margin-top:6px}
+#review :focus-visible{outline:2px solid #377aff}
+#review .sp{margin-top:15px}
+#review .files{margin-top:6px}
+#review .files small{font-size:11px}
+.files img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#review .products{max-height:160px;overflow:auto;border:1px solid var(--line);border-radius:9px;margin:7px 0;scrollbar-width:thin}
+.products label{display:flex;align-items:center;gap:9px;padding:0 11px;min-height:39px;cursor:pointer}
+.products label+label{border-top:1px solid var(--line)}
+.products label:hover{background:#327aff16}
+.products small{white-space:nowrap}
+#review .all{padding-right:0;color:var(--blue)}
+#review .search{display:flex;align-items:center;border:1px solid var(--line);padding-left:12px;border-radius:10px;color:var(--mut)}
+#review .search input{flex:1;border:0;color:var(--text)}
+.search svg{width:16px}
+#review .actions{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}
+.reviewCopy{white-space:pre-wrap;font-size:12px;overflow-wrap:anywhere;margin-top:4px}
+@media(max-width:760px){
+#review{display:flex;flex-direction:column;padding:14px}
+#review .left{display:contents}
+#review .actions{order:5}
+#review .right{padding:13px;border:1px solid var(--line);border-radius:10px;margin-top:12px}
+#review .modes{justify-content:space-between;margin:12px 0;gap:0}
+#review .modes button{font-size:12px;padding:9px 4px}
+#review .modes svg{display:none}
+#review .two{grid-template-columns:1fr auto;gap:9px;margin-top:10px}
+#review .stars button{font-size:19px;padding:1px}
+#review .actions button{padding:9px}
+}
 </style>
 <body><div id="veil" onclick="document.body.classList.remove('open')"></div><aside></aside><header></header><main></main><dialog></dialog><div id="toast" role="status"></div>
 <script>
@@ -169,16 +218,75 @@ function funnel(i=-1){let f=funnels[i]||{};modal('Funil de upsell','<form class=
 const formats=['Texto','Post com imagem','Só imagem']
 function testimonials(){root.innerHTML=head('Depoimentos','Escolha os produtos em que cada avaliação aparece.',btn('Novo depoimento','review()','plus','primary'))+`<div class="row filters space"><input id=q placeholder="Buscar por nome ou texto" oninput="reviewList()"><select id=prod onchange="reviewList()">${options(-1)}</select><select id=kind onchange="reviewList()">${opts(['Todos os tipos',...formats])}</select></div><div class=grid id=reviews></div>`;reviewList()}
 function reviewList(){$('#reviews').innerHTML=reviews.map((r,i)=>($('#prod').value==-1||r.ids.includes($('#prod').value))&&(!$('#kind').selectedIndex||r.format===$('#kind').value)&&(r.name+r.text).toLowerCase().includes($('#q').value.toLowerCase())?`<div class=card>${reviewCard(r)}<div class="row end">${ib('pencil','review('+i+')','Editar')}${ib('trash-2','reviews.splice('+i+',1);sync();testimonials()','Excluir')}</div></div>`:'').join('')||'<p>Nenhum depoimento encontrado.</p>'}
-function reviewCard(r){return `<div class=data>${r.photo?'<img class=thumb src="'+esc(r.photo)+'">':''}${r.format===formats[2]?'':'<b>'+esc(r.name||'Nome do cliente')+'</b><div style="color:#ffa928">'+ '★'.repeat(+r.rating)+'</div>'+esc(r.text)}${r.image&&r.format!==formats[0]?'<img width="100%" src="'+esc(r.image)+'">':''}</div>`}
-function review(i=-1){let r={...reviews[i]};modal('Depoimento','<form class=stack>'+sel('Formato','format',formats,r.format)+field('Nome do cliente','name',r.name)+sel('Nota','rating',[5,4,3,2,1],r.rating)+field('Foto opcional','photo','','file','accept="image/jpeg,image/png"')+area('Depoimento','text',r.text)+field('Imagem do post','image','','file','accept="image/jpeg,image/png"')+'<div id=rp class=card></div><b>Exibir nos checkouts</b>'+btn('Marcar todos',`dlg.querySelectorAll('[name=ids]').forEach(x=>x.checked=true)`)+products.filter(x=>!x.trash).map(p=>check(esc(p.name),'ids',r.ids?.includes(String(p.id))).replace('type=checkbox','type=checkbox value="'+p.id+'"')).join('')+save('Salvar depoimento')+'</form>')
-let f=$('dialog form');f.oninput=async e=>{let el=e?.target;if(el?.type==='file'&&el.files.length){let file=el.files[0];if(file.size>2e6||!['image/jpeg','image/png'].includes(file.type)){el.value='';return alert('Use JPG ou PNG de até 2 MB.')}r[el.name]=await readImage(file)}for(let k of ['format','name','text','rating'])r[k]=f.elements[k].value;$('#rp').innerHTML=reviewCard(r)};f.oninput();f.onsubmit=e=>{e.preventDefault();r.ids=new FormData(f).getAll('ids');if(!r.ids.length||r.format!==formats[0]&&!r.image||r.format!==formats[2]&&!r.text.trim())return alert('Preencha o conteúdo e selecione um produto.');reviews[i<0?reviews.length:i]=r;sync();dlg.close();testimonials()}}
+function reviewCard(r){
+let photo=r.photo?'<img width=34 height=34 style="object-fit:cover;border-radius:50%" alt="" src="'+esc(r.photo)+'">':''
+let text=r.format===formats[2]?'':'<div class=row>'+photo+'<div class=grow><b>'+esc(r.name||'Nome do cliente')+'</b><div style="color:#166cff;font-size:16px;letter-spacing:1px">'+'★'.repeat(+r.rating)+'</div></div></div><div class=reviewCopy>'+esc(r.text||'O texto do depoimento aparece aqui.')+'</div>'
+return '<div class=data>'+text+(r.format===formats[0]?'':r.image?'<img style="display:block;width:100%;max-height:300px;object-fit:contain;margin-top:5px" alt="Depoimento" src="'+esc(r.image)+'">':'Adicione uma imagem para visualizar.')+'</div>'
+}
+function review(i=-1){
+const r={name:'',text:'',rating:5,format:formats[0],ids:[],...reviews[i]}
+const list=products.filter(p=>!p.trash)
+const files=(k,t,b)=>'<div class=sp id="row'+k+'">'+t+'<div class="row files"><span class=avatar id="thumb'+k+'">?</span><input hidden type=file accept="image/png,image/jpeg" id="file'+k+'"><button type=button id="pick'+k+'"><svg class="lucide lucide-upload" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> </svg> '+b+'</button><button type=button id="remove'+k+'" aria-label="Remover imagem">'+I('x')+'</button><small>JPG ou PNG, até 2 MB</small></div></div>'
+dlg.innerHTML='<form id=review><div class=left><div class=pair><h2>'+(i<0?'Novo depoimento':'Editar depoimento')+'</h2>'+ib('x','dlg.close()','Fechar')+'</div>'+
+'<div class=modes>'+formats.map((t,n)=>'<button type=button data-format="'+n+'">'+['<svg class="lucide lucide-type" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /> </svg>','<svg class="lucide lucide-newspaper" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" /> </svg>','<svg class="lucide lucide-image" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> </svg>'][n]+t+'</button>').join('')+'</div>'+
+'<div id=written><div class=two>'+field('Nome do cliente','name',r.name,'text','maxlength=100 autofocus')+'<div>Nota<div class=stars>'+range(5).map(n=>'<button type=button data-rate="'+(n+1)+'" aria-label="'+(n+1)+' de 5 estrelas">★</button>').join('')+'</div></div></div>'+
+files('photo','Foto <small>(opcional)</small>','Enviar foto')+
+'<label class=sp><span class=pair>Depoimento<small id=chars></small></span><textarea name=text maxlength=1000>'+esc(r.text)+'</textarea></label></div>'+
+files('image','Imagem do depoimento','Enviar imagem')+
+'<div class="pair sp">Aparece no checkout de<button type=button class="all plain">Marcar todos</button></div><div class=search><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><input type=search aria-label="Buscar produto" placeholder="Buscar produto..."></div>'+
+'<div class=products>'+list.map(p=>'<label><input type=checkbox name=ids value="'+p.id+'" '+(r.ids.includes(String(p.id))?'checked':'')+'><span class=grow>'+esc(p.name)+'</span><small>'+money(p.price)+'</small></label>').join('')+'<p hidden id=noMatch style="padding:10px">Nenhum produto encontrado.</p></div><small id=count></small>'+
+'<div class=actions><div role=alert style="color:#fc7699"></div><div class="row end">'+btn('Cancelar','dlg.close()')+'<button class=primary>Salvar depoimento</button></div></div></div>'+
+'<div class=right><div><strong>PRÉVIA NO CHECKOUT</strong><div id=rp></div><p>Aparece na seção “O que dizem nossos clientes”, no fim da página de pagamento dos produtos marcados.</p></div></div></form>'
+const f=$('#review'),boxes=[...f.querySelectorAll('[name=ids]')],msg=f.querySelector('[role=alert]'),all=f.querySelector('.all')
+function update(){
+r.name=f.elements.name.value;r.text=f.elements.text.value;r.ids=boxes.filter(b=>b.checked).map(b=>b.value)
+$('#written').hidden=r.format===formats[2];$('#rowimage').hidden=r.format===formats[0]
+$('#chars').textContent=r.text.length+'/1000';$('#count').textContent=r.ids.length+' de '+list.length+' produtos marcados'
+all.textContent=boxes.length&&boxes.every(b=>b.checked)?'Desmarcar todos':'Marcar todos'
+f.querySelectorAll('[data-format]').forEach(b=>b.setAttribute('aria-pressed',formats[b.dataset.format]===r.format))
+f.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rate<=r.rating))
+$('#rp').innerHTML=reviewCard(r)
+for(let k of ['photo','image']){
+$('#thumb'+k).innerHTML=r[k]?'<img alt="" src="'+esc(r[k])+'">':esc(r.name.trim()[0]?.toUpperCase()||'?')
+$('#remove'+k).hidden=!r[k]
+}
+}
+f.oninput=()=>{msg.textContent='';update()}
+f.querySelector('[type=search]').oninput=e=>{
+let q=e.target.value.toLowerCase().trim()
+boxes.forEach(b=>b.parentElement.hidden=!b.nextElementSibling.textContent.toLowerCase().includes(q))
+$('#noMatch').hidden=boxes.some(b=>!b.parentElement.hidden)
+}
+all.onclick=()=>{let mark=boxes.some(b=>!b.checked);boxes.forEach(b=>b.checked=mark);update()}
+f.querySelectorAll('[data-format]').forEach(b=>b.onclick=()=>{r.format=formats[b.dataset.format];msg.textContent='';update()})
+f.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{r.rating=+b.dataset.rate;update()})
+for(let k of ['photo','image']){
+const file=$('#file'+k)
+$('#pick'+k).onclick=()=>file.click()
+$('#remove'+k).onclick=()=>{r[k]='';file.value='';update()}
+file.onchange=async()=>{
+const item=file.files[0];if(!item)return
+if(item.size>2e6||!['image/jpeg','image/png'].includes(item.type)){file.value='';msg.textContent='Escolha um JPG ou PNG de até 2 MB.';return}
+const result=await readImage(item);if(file.files[0]===item){r[k]=result;update()}
+}
+}
+f.onsubmit=e=>{
+e.preventDefault();update()
+if(!r.ids.length||r.format!==formats[0]&&!r.image||r.format!==formats[2]&&!r.text.trim()){msg.textContent='Preencha o conteúdo e marque ao menos um produto.';return}
+if(r.format===formats[0])delete r.image
+if(r.format===formats[2]){delete r.photo;r.name='';r.text=''}
+reviews[i<0?reviews.length:i]=r;sync();dlg.close();testimonials()
+}
+update();dlg.showModal();dlg.scrollTop=0
+}
 const apps=[['Facebook Ads','Pixel da Meta e eventos de conversão.','infinity',['PageView','InitiateCheckout','Purchase']],['ClickTracking','Atribuição de campanhas, UTMs e vendas por Pix.','mouse-pointer-click',['PageView','InitiateCheckout','sale.pending','sale.approved']],['Webhooks','Notificações de pedidos e pagamentos.','webhook',['sale.pending','sale.approved','sale.refunded']]]
 function integrations(){root.innerHTML=head('Integrações','Configure eventos de demonstração por produto. Nenhum dado será enviado.')+'<div class=grid>'+apps.map(([t,s,icon,events],i)=>`<div class="card stack" style="margin:0"><div class=pair><span class=tile style="width:50px;height:50px;background:${['#1769ff','#00a695','#7849ec'][i]}">${I(icon)}</span><span class="tag blue">${configs[i]?'Rascunho local':'Desconectado'}</span></div><div><h2>${t}</h2><p>${s}</p></div><div class=row>${events.map(e=>'<span class="tag blue">'+e+'</span>').join('')}</div>${btn('Configurar','config('+i+')','settings',i<2?'primary':'')}</div>`).join('')+'</div>'+section('Simulação de eventos','<p>Confira qual evento seria enviado em cada etapa da compra.</p><div class="row space">'+pick('Produto','testProd',0)+btn('Simular jornada','simulate()','play')+'</div><div id=log></div>')}
 function config(i){let [t,s,icon,events]=apps[i],c=configs[i]||{};modal(t,`<form class=stack><p>Use identificadores fictícios. Não insira tokens ou chaves de acesso.</p>${field(['ID do Pixel','ID do painel ClickTracking','URL fictícia do webhook'][i],'ref',c.ref,i===2?'url':'text',i===0?'required pattern="[0-9]+"':'required')}<label>Aplicar a<select name=scope>${options(c.scope)}</select></label><div>${events.map((n,j)=>check(n,'e'+j,!c.events||c.events.includes(n))).join('')}${i===1?check('Incluir UTMs, fbp e fbc','utm',c.utm??true):''}</div>${save('Salvar rascunho')}${configs[i]?btn('Remover configuração','delete configs['+i+'];sync();dlg.close();integrations()'):''}</form>`)
 $('dialog form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);configs[i]={ref:f.get('ref'),scope:f.get('scope'),events:events.filter((n,j)=>f.has('e'+j)),utm:f.has('utm')};sync();dlg.close();integrations()}}
 function simulate(){let id=$('[name=testProd]').value;$('#log').innerHTML=table('Etapa|Destino|Evento|Atribuição',Object.entries(configs).flatMap(([i,c])=>c.scope==-1||c.scope==id?c.events.map(n=>[({PageView:'Página aberta',InitiateCheckout:'Clique no checkout','sale.pending':'Pix gerado','sale.approved':'Pagamento aprovado',Purchase:'Pagamento aprovado','sale.refunded':'Reembolso'})[n],apps[i][0],esc(n),c.utm?'UTMs + fbp/fbc':'—']):[]))}
 pages.push('Upsells','Depoimentos');symbols.push('trending-up','message-square-quote')
-go(0)
+go(location.hash==='#novo-depoimento'?11:0)
+if(location.hash==='#novo-depoimento')review()
 </script></body><!-- ISC License
 
 Copyright (c) 2026 Lucide Icons and Contributors
