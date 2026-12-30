@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'none'">
 <title>Zentry Pay • Painel</title>
 <style>
 *{box-sizing:border-box}body{--bg:#070c19;--panel:#10182b;--line:#23304a;--text:#f4f7ff;--mut:#99aac7;--blue:#88acff;--mint:#26e5c0;--field:#0b1325;color-scheme:dark;background:radial-gradient(ellipse at 50% 0%,#19439222,transparent 60%),var(--bg);color:var(--text);margin:0;font:14px/1.5 Inter,system-ui,sans-serif;padding-left:228px;min-height:100vh}
@@ -139,6 +139,89 @@ body:has(dialog[open] #review){overflow:hidden}
 .catalog .tabs{margin:18px 0}
 .prod{gap:8px}
 }
+body:has(#studio,dialog[open] .pay){overflow:hidden}
+dialog:has(.pay){margin:0;padding:0;border:0;border-radius:0;max-width:none;max-height:none;width:100%;height:100dvh;overflow:hidden}
+.pay{background:var(--paper);color:var(--ink);font:16px/1.45 Inter,Arial,sans-serif;overflow:auto;position:relative;container-type:inline-size;height:100%;color-scheme:light;overflow-wrap:anywhere;scrollbar-width:thin}
+.pay .clockbar{background:var(--timerColor);color:white;min-height:51px;display:flex;align-items:center;justify-content:center;gap:18px;padding:9px 40px;text-align:center;font-weight:500;position:sticky;top:0;z-index:2}
+.clockbar span:before{content:'';display:inline-block;width:6px;height:6px;background:white;border-radius:50%;box-shadow:0 0 0 5px #ffffff40;margin:0 9px 3px 0}
+.clockbar b{font-size:18px;font-variant-numeric:tabular-nums}
+.pay .sheet{width:min(495px,calc(100% - 28px));margin:16px auto 30px}
+.pay .box{background:var(--sheet);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 9px 28px #15213b1c}
+.pay summary{display:flex;align-items:center;justify-content:space-between;padding:16px;cursor:pointer;font-weight:600;background:var(--soft);font-size:16px}
+.pay summary svg{width:20px;height:20px}
+.pay details[open] summary{border-bottom:1px solid var(--border)}
+.pay details[open] summary svg{transform:rotate(180deg)}
+.pay .item{display:flex;align-items:center;gap:16px;padding:23px}
+.pay .cover{width:80px;height:80px;border-radius:15px;object-fit:cover;background:linear-gradient(145deg,#173b92,#07112c)}
+.pay .cover svg{width:56%;height:auto}
+.pay h2{font-size:20px;margin-bottom:8px;letter-spacing:-.35px}
+.pay .amount{font-size:20px;font-weight:750;color:var(--accent)}
+.pay small,.pay p{color:var(--sub);font-size:14px}
+.pay .buyer{padding:32px}
+.pay h3{display:flex;align-items:center;gap:12px;font-size:18px;margin-bottom:23px}
+.pay h3 svg{color:var(--accent);width:20px;height:20px}
+.pay .entry{display:flex;gap:10px;align-items:center;padding:0 12px;border:1px solid #939ba6;border-radius:10px;background:var(--soft);margin-bottom:16px;color:var(--sub);font-size:16px}
+.pay .entry svg{width:18px;height:18px;stroke-width:1.7}
+.pay .entry input{padding:0;height:54px;flex:1;margin:0;background:transparent;color:var(--ink);border:0;border-radius:0;font:inherit;outline:0;width:auto}
+.entry input::placeholder{color:var(--sub);opacity:.8}
+.pay .entry:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #267aff1a}
+.pixTab,.pay .finish{height:56px;color:white;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:8px;background:var(--accent);font-weight:700;font-size:14px;width:48%;box-shadow:0 0 16px #1266ff24}
+.pixTab svg,.finish svg{background:#ffffff24;padding:7px;width:34px;height:34px;border-radius:4px}
+.pay .payment{background:var(--soft);border:1px solid var(--border);border-radius:16px 16px 9px 9px;margin-top:24px;overflow:hidden}
+.payment>div{padding:24px}
+.payment p{margin-top:15px}
+.pay .finish{background:var(--cta);width:100%;border:none;margin:0;box-shadow:none}
+.pay .finish:hover{color:white;transform:none;filter:brightness(.96)}
+.pay .lines{border-top:1px solid var(--border);margin-top:20px;padding-top:11px;font-size:14px}
+.pay .lines .pair{margin:7px 0;color:var(--sub)}
+.pay .lines b{color:var(--accent)}
+.pay .lines .last{color:var(--ink);border-top:1px solid var(--border);margin-top:12px;padding-top:13px;font-size:16px}
+.pay .seal{margin-top:22px;background:var(--soft);border:1px solid var(--border);padding:12px;font-size:13px;color:var(--sub);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.seal svg{width:17px;color:#0bb294}
+.pay .media{display:block;width:100%;border:0;border-radius:12px;margin:0 0 14px}
+.pay .extras{display:grid;gap:10px;margin-top:20px}
+.pay .extras label{display:grid;gap:4px;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--obBg);color:var(--obTitle);cursor:pointer}
+.pay .extras label:has(:checked){border-color:var(--obOn)}
+.extras input{position:absolute;opacity:0}
+.extras label:focus-within{outline:2px solid var(--accent)}
+.extras span{color:var(--obDesc)}
+.extras strong{color:var(--obPrice)}
+.extras em{background:var(--obOff);color:var(--obOffText);text-align:center;border:1px solid var(--border);border-radius:6px;padding:6px;font-style:normal}
+.extras em:after{content:'Adicionar'}
+.extras input:checked~em{background:var(--obOn);color:var(--obOnText)}
+.extras input:checked~em:after{content:'Adicionado ✓'}
+.pay .quoteGrid{display:grid;gap:10px;margin-bottom:15px}
+.pay .quoteGrid.slider{display:flex;overflow:auto;scroll-snap-type:x mandatory}
+.slider img{flex:0 0 100%;scroll-snap-align:start}
+.pay .foot{text-align:center;border-top:1px solid var(--border);margin-top:32px;padding:18px 0}
+.pay .foot .logo{justify-content:center;padding:5px}
+.pay .foot button{margin:12px auto;background:transparent;color:var(--sub);border-color:var(--border)}
+.pay .notice{position:sticky;bottom:12px;left:12px;background:var(--sheet);padding:12px;box-shadow:0 4px 18px #0003;border-radius:12px;font-size:13px;width:fit-content;max-width:90%;z-index:1}
+#closePay{position:absolute;top:7px;right:9px;color:white;background:#0b193e45;margin:0;z-index:5}
+@container(max-width:500px){.pay .buyer{padding:21px 16px}.pay .item{padding:16px;gap:12px}.pay .cover{width:60px;height:60px}.pay h2,.pay .amount{font-size:17px}.pay .clockbar{font-size:13px;gap:9px}.pay .clockbar b{font-size:15px}.payment>div{padding:16px}.pay small{font-size:12px}.pay .extras{grid-template-columns:1fr!important}}
+#studio{position:fixed;inset:0;background:var(--bg);z-index:8;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#studio .toolbar{padding:10px 18px;border-bottom:1px solid var(--line)}
+#studio .toolbar button{padding:8px 12px}
+#studio .work{display:grid;grid-template-columns:minmax(0,1fr) 350px;min-height:0}
+#stage{width:min(672px,95%);height:94%;align-self:center;justify-self:center;border-radius:10px;overflow:hidden}
+#tools{overflow:auto;padding:18px;background:var(--field);border-left:1px solid var(--line);scrollbar-width:thin}
+#tools .row{gap:5px}
+#tools .row button{padding:9px 6px;gap:5px;font-size:12px;flex:1}
+#tools .card{padding:15px;border-radius:12px;display:grid;gap:13px;margin-top:16px}
+#tools h3{font-size:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+#tools label{font-size:12px}
+#tools .pair input[type=color]{width:35px;padding:1px;height:30px;border-radius:4px;margin:0}
+#tools .pair code{color:var(--mut);font-size:11px}
+#tools input[type=checkbox]{appearance:none;position:relative;cursor:pointer;background:#495671;border:0;width:36px;height:21px;padding:0;border-radius:18px}
+#tools input[type=checkbox]:before{content:'';position:absolute;width:15px;height:15px;left:3px;top:3px;border-radius:50%;background:white}
+#tools input:checked{background:#286cff}
+#tools input:checked:before{left:18px}
+#tools .drop{cursor:pointer;border:1px dashed var(--line);text-align:center;padding:18px;border-radius:10px;color:var(--blue)}
+#tools .drop svg{display:block;margin:0 auto 10px}
+#tools .drop small{display:block}
+#editor .setting{border-top:1px solid var(--line);padding-top:20px}
+#editor .setting small{display:block;margin:5px 0 12px}
+@media(max-width:850px){#studio .work{grid-template-columns:100%;grid-template-rows:40% 60%}#stage{width:100%;height:100%}#studio .toolbar{padding:6px;gap:4px}#studio .toolbar .row{gap:4px}#studio .toolbar button{font-size:11px;padding:6px}#tools{padding:10px}#studio .toolbar small{display:none}}
 </style>
 <body><div id="veil" onclick="document.body.classList.remove('open')"></div><aside></aside><header></header><main></main><dialog></dialog><div id="toast" role="status"></div>
 <script>
@@ -275,7 +358,7 @@ function edit(id,period){dlg.close();draft=id<0?{id:products.length,period,banne
 function editor(i){let p=draft
 root.innerHTML=head(product(p.id)?'Editar produto':'Novo produto','Cobrança • '+esc(p.period),btn('Voltar','catalog()','arrow-left'))+tabs(['Produto','Checkout','Afiliados','Ofertas'],i,'editor')+`<form id=editor onsubmit="event.preventDefault();storeProduct()" oninput="readDraft(this)"><div class="card stack">${[
 ()=>'<h2>Informações básicas</h2>'+field('Título do produto','name',p.name,'text','required maxlength=80')+sel('Categoria','category',['Sem categoria','Educação','Esportes','Negócios','Design'],p.category)+area('Descrição','description',p.description)+upload('Imagem do produto • até 500 KB','pic')+'<h2>Preço e entrega</h2>'+field('Preço em reais','price',p.price,'number','min=.01 step=.01 required')+sel('Entrega','delivery',['E-mail e WhatsApp','Área de membros','Link externo'],p.delivery)+area('Conteúdo da entrega','content',p.content)+'<label>E-books • até 20 PDFs, 15 MB cada, 110 MB no total<input type=file accept="application/pdf" multiple onchange="pdfs(this)"></label><small id=pdf>'+esc(p.pdf?.join(', '))+' · Apenas os nomes são salvos nesta prévia.</small>'+check('Proteger PDFs na entrega simulada','protect',p.protect),
-()=>'<h2>Personalizar checkout</h2>'+upload('Banners • até 5 imagens','banners')+check('Pedir confirmação do e-mail','confirm',p.confirm)+check('Coletar CPF','cpf',p.cpf)+check('Permitir venda como produto principal','main',p.main)+field('URL de saída','exit',p.exit,'url')+field('Redirecionamento pós-pagamento','after',p.after,'url')+sel('Tema','theme',['Claro','Escuro'],p.theme),
+()=>checkoutSettings(p),
 ()=>check('Permitir afiliados','allow',p.allow)+field('Comissão (%)','commission',p.commission,'number','min=0 max=100'),
 ()=>field('Nome da oferta','offer',p.offer)+field('Preço promocional','promo',p.promo,'number','min=.01 step=.01')
 ][i]()}</div>${save('Salvar produto')}</form>`;showFiles()}
@@ -286,7 +369,150 @@ function upload(t,k){return `<label>${t}<input type=file accept="image/png,image
 function readImage(f){return new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f)})}
 async function images(el,k){let a=[...el.files],p=draft;if(!a.length)return;if(a.some(f=>!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>5e5)||k==='banners'&&p.banners.length+a.length>5){el.value='';return toast('Até 500 KB por imagem e cinco banners.')}let urls=await Promise.all(a.map(readImage));if(k==='pic')p.pic=urls[0];else p.banners.push(...urls);showFiles()}
 function showFiles(){if($('#pic'))$('#pic').innerHTML=draft.pic?'<img class=thumb src="'+esc(draft.pic)+'">'+ib('x',"draft.pic='';showFiles()",'Remover'):'';if($('#banners'))$('#banners').innerHTML=draft.banners.map((s,i)=>'<img class=thumb src="'+esc(s)+'">'+ib('x','draft.banners.splice('+i+',1);showFiles()','Remover')).join('')}
-function checkout(id){let p=product(id);modal('Prévia do checkout',`<div class="card stack data" style="${p.theme==='Escuro'?'background:#0b1429;color:white':'background:white;color:#132345'}">${p.banners.map(s=>'<img width="100%" src="'+esc(s)+'">').join('')}<h2>${esc(p.offer||p.name)}</h2>${M(p.promo||p.price)}<div>Nome • E-mail ${p.confirm?'• Confirmar e-mail':''} ${p.cpf?'• CPF':''}</div>${bumps.filter(b=>b.source==id&&b.status==='Ativo').sort((a,b)=>a.order-b.order).map(b=>check(esc(b.title||product(b.target).name)+' + '+money(product(b.target).price),'b',false)).join('')}<button disabled class=primary>Pagamento simulado</button>${reviews.filter(r=>r.ids.includes(String(id))).map(reviewCard).join('')}</div>`)}
+Object.assign(icons,{"phone": "<svg class=\"lucide lucide-phone\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" /> </svg>", "credit-card": "<svg class=\"lucide lucide-credit-card\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /> <path d=\"M6 14h2\" /> </svg>", "dollar-sign": "<svg class=\"lucide lucide-dollar-sign\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 3v18\" /> <path d=\"M17 5H9.5a1 1 0 0 0 0 7h5a1 1 0 0 1 0 7H6\" /> </svg>", "id-card": "<svg class=\"lucide lucide-id-card\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13 19a4 4 0 0 0-8 0\" /> <path d=\"M16 10h2\" /> <path d=\"M16 14h2\" /> <circle cx=\"9\" cy=\"12\" r=\"3\" /> <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /> </svg>", "image": "<svg class=\"lucide lucide-image\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /> </svg>", "palette": "<svg class=\"lucide lucide-palette\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" /> <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> </svg>", "cloud-upload": "<svg class=\"lucide lucide-cloud-upload\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 13v8\" /> <path d=\"M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742\" /> <path d=\"m9 16 3-3 3 3\" /> </svg>"})
+function checkoutSettings(p){
+return '<div class=pair><h2>Personalizar checkout</h2>'+btn('Personalizar aparência','studio()','palette','primary')+'</div>'+
+'<div class="setting pair"><div><h3>Banner do checkout</h3><small>Até 5 banners de 500 KB cada.</small></div>'+btn('Nova imagem',"document.getElementById(\'addBanner\').click()",'plus','primary')+'<input hidden id=addBanner type=file multiple accept="image/png,image/jpeg,image/webp" onchange="images(this,\'banners\')"></div><div id=banners class=row></div>'+
+'<div class=setting><h3>Campos do checkout</h3>'+check('Pedir confirmação do e-mail','confirm',p.confirm)+check('Coletar CPF do comprador','cpf',p.cpf)+check('Permitir a venda como produto principal','main',p.main)+'</div>'+
+'<div class=setting><h3>URL de saída do checkout</h3><small>Destino ao sair do checkout. Na prévia, nenhum redirecionamento é feito.</small>'+field('','exit',p.exit,'url','placeholder="https://seu-site.com/oferta"')+'</div>'+
+'<div class=setting><h3>URL de redirecionamento pós-pagamento</h3><small>Destino após a aprovação do pagamento.</small>'+field('','after',p.after,'url','placeholder="https://seu-site.com/obrigado"')+'</div>'+
+'<div class=setting>'+sel('Tema do checkout','theme',['Claro','Escuro'],p.theme)+'</div>'
+}
+const palette={paper:'Fundo',sheet:'Cartões',soft:'Fundo dos campos',ink:'Texto',sub:'Texto secundário',accent:'Destaques e Pix',cta:'Finalizar compra'}
+const obColors={obBg:'Fundo do card',obTitle:'Título',obDesc:'Descrição',obPrice:'Preço',obOff:'Fundo do botão',obOn:'Fundo selecionado',obOffText:'Texto do botão',obOnText:'Texto selecionado'}
+function defaults(p){
+const dark=p.theme==='Escuro'
+return {clock:true,timerColor:'#0066ff',minutes:7.75,caption:'Oferta por tempo limitado',paper:dark?'#060d1c':'#ffffff',sheet:dark?'#101b30':'#ffffff',soft:dark?'#18263d':'#f8fafc',ink:dark?'#f3f6ff':'#1e293b',sub:dark?'#afbed7':'#64748b',border:dark?'#31415c':'#e4e7eb',accent:dark?'#4183ff':'#0066ff',cta:'#0db588',obBg:'#f8fafc',obTitle:'#1e293b',obDesc:'#64748b',obPrice:'#0066ff',obOff:'#ffffff',obOn:'#0066ff',obOffText:'#1e293b',obOnText:'#ffffff',layout:'Vertical',gallery:'Empilhadas',pics:[],position:'Acima do banner',interval:8,male:true,female:true,cities:true}
+}
+function videoBlock(url){
+if(!url)return ''
+try{
+const u=new URL(url);if(u.protocol!=='https:')return ''
+const h=u.hostname.replace(/^www\./,''),id=h==='youtu.be'?u.pathname.slice(1):h==='youtube.com'?u.searchParams.get('v')||u.pathname.split('/').pop():''
+let src=/^[\w-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:h==='vimeo.com'&&/^\/\d+$/.test(u.pathname)?'https://player.vimeo.com/video'+u.pathname:''
+if(src)return `<iframe title="Vídeo de vendas" class=media style="aspect-ratio:16/9" loading=lazy referrerpolicy="strict-origin-when-cross-origin" src="${src}" allowfullscreen></iframe>`
+if(/\.mp4$/i.test(u.pathname))return `<video controls playsinline preload=none class=media src="${esc(u.href)}"></video>`
+}catch{}
+return '<p>Use uma URL HTTPS do YouTube, Vimeo ou MP4.</p>'
+}
+const priceOf=p=>Math.round(100*Number(p.promo||p.price||0))/100
+function renderPay(host,p,style,deadline){
+const s={...defaults(p),...style},base=priceOf(p),video=videoBlock(s.video)
+const extras=bumps.filter(b=>b.source==p.id&&b.status==='Ativo'&&product(b.target)&&!product(b.target).trash).sort((a,b)=>a.order-b.order)
+const quotes=reviews.filter(r=>r.ids.includes(String(p.id)))
+const input=(label,icon,type='text',attrs='')=>`<label class=entry>${I(icon)}${type==='tel'?'<span>+55</span>':''}<input required autocomplete=off type="${type}" placeholder="${label}" aria-label="${label}" ${attrs}></label>`
+const vars=Object.keys(defaults(p)).filter(k=>/^#[a-f0-9]{6}$/i.test(s[k])).map(k=>'--'+k+':'+s[k]).join(';')
+host.innerHTML=`<div class=pay style="${vars}">
+${s.clock?'<div class=clockbar><span>'+esc(s.caption)+'</span><b data-clock></b></div>':''}
+<div class=sheet>${s.position==='Acima do banner'?video:''}${p.banners.map(b=>'<img class=media alt="Banner" src="'+esc(b)+'">').join('')}${s.position==='Abaixo do banner'?video:''}
+<details class=box open><summary>Resumo do pedido ${I('chevron-down')}</summary><div class=item>
+${p.pic?'<img class=cover alt="" src="'+esc(p.pic)+'">':'<div class=cover>'+logo+'</div>'}
+<div><h2>${esc(p.offer||p.name||'Seu produto')}</h2>${s.anchor&&+s.original>base?'<small><s>'+money(s.original)+'</s></small> ':''}<span class=amount>${money(base)}</span> <small>${p.period==='Única'?'pagamento único':'assinatura '+esc(p.period.toLowerCase())}</small></div></div></details>
+${s.position==='Após o resumo'?video:''}
+<form class="box buyer" autocomplete=off><h3>${I('user')} Identificação</h3>
+${input('Nome completo','user')}${input('E-mail que receberá a compra','mail','email')}${p.confirm?input('Confirme o e-mail','mail','email'):''}${p.cpf?input('CPF','id-card','text','inputmode=numeric maxlength=14 pattern=".{14}"'):''}${input('(DDD) 90000-0000','phone','tel','maxlength=15 pattern=".{14,15}"')}
+<h3 style="margin-top:41px">${I('credit-card')} Forma de pagamento</h3><div class=pixTab>${I('dollar-sign')} PIX</div>
+${extras.length?'<div class=extras style="grid-template-columns:'+(s.layout==='Horizontal'?'repeat(2,minmax(0,1fr))':'1fr')+'">'+extras.map(b=>{let target=product(b.target);return `<label><input type=checkbox value="${priceOf(target)}"><b>${esc(b.title||target.name)}</b><span>${esc(b.description)}</span><strong>${+b.compare>priceOf(target)?'<s>'+money(b.compare)+'</s> ':''}+ ${money(priceOf(target))}${target.period!=='Única'?' • '+esc(target.period.toLowerCase()):''}</strong><em></em></label>`}).join('')+'</div>':''}
+<div class=payment><div><b>Pagamento via Pix</b><p>Esta é uma demonstração. Use apenas dados fictícios.</p><p>Ao finalizar, você verá uma simulação sem gerar cobrança.</p>
+<div class=lines><div class=pair>Valor do produto<b>${money(base)}</b></div><div class=pair>Adicionais<b data-add></b></div><div class="pair last">Total à vista<b data-total></b></div></div></div>
+<button class=finish>${I('dollar-sign')} FINALIZAR COMPRA</button></div>
+<div class=seal role=status>${I('lock')} Demonstração • Sem cobrança real</div></form>
+${quotes.length||s.pics.length?'<h3>O que dizem nossos clientes</h3>'+quotes.map(review=>'<div class=box style="padding:18px">'+reviewCard(review)+'</div>').join('')+'<div class="quoteGrid '+(s.gallery==='Carrossel'?'slider':'')+'">'+s.pics.map(pic=>'<img alt="Depoimento" class=media src="'+esc(pic)+'">').join('')+'</div>':''}
+<div class=foot><div class=logo>${logo} Zentry Pay</div><small>Checkout de demonstração</small></div></div><div class=notice hidden></div></div>`
+const pay=host.querySelector('.pay'),form=pay.querySelector('form')
+function totals(){
+let add=[...form.querySelectorAll(':checked')].reduce((v,x)=>v+Number(x.value),0)
+form.querySelector('[data-add]').textContent=money(add)
+form.querySelector('[data-total]').textContent=money(base+add)
+}
+totals()
+form.oninput=e=>{
+const x=e.target,n=x.value.replace(/\D/g,'')
+if(x.placeholder==='CPF')x.value=n.slice(0,11).replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3}\.\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2').replace(/-(?=\d{1,2}$)/,n.length>9?'-':'')
+if(x.type==='tel')x.value=n.slice(0,11).replace(/^(\d\d)(\d)/,'($1) $2').replace(/(\d{4,5})(\d{4})$/,'$1-$2')
+const emails=form.querySelectorAll('[type=email]')
+if(emails[1])emails[1].setCustomValidity(emails[0].value===emails[1].value?'':'Os e-mails devem coincidir.')
+form.querySelector('.seal').textContent='Demonstração • Sem cobrança real';totals()
+}
+form.onsubmit=e=>{e.preventDefault();form.querySelector('.seal').textContent='Simulação concluída • Nenhum Pix foi gerado.'}
+const names=(s.names||'').split('\n').filter(x=>x.trim()),start=Date.now()
+function tick(){
+if(!pay.isConnected)return
+let t=Math.max(0,Math.ceil((deadline-Date.now())/1000))
+if(s.clock)pay.querySelector('[data-clock]').textContent=[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':')
+if(s.alerts&&names.length){let dt=(Date.now()-start)/1000,delay=Math.max(3,+s.interval||8),notice=pay.querySelector('.notice');notice.hidden=dt%delay>delay*.65;notice.textContent='Exemplo de compra • '+names[Math.floor(dt/delay)%names.length]}
+if((s.clock&&t)||s.alerts&&names.length)setTimeout(tick,500)
+}
+tick()
+}
+function checkout(id,preview=false){
+let p=preview?draft:product(id),s=preview?design:p.style||{}
+dlg.innerHTML=ib('x','dlg.close()','Fechar prévia').replace('<button','<button id=closePay')+'<div id=pagePay style="height:100%"></div>'
+dlg.showModal();renderPay($('#pagePay'),p,s,Date.now()+60000*(s.minutes||7.75))
+dlg.addEventListener('close',()=>{if($('#pagePay')){dlg.innerHTML='';if(location.hash.startsWith('#checkout-'))history.replaceState(null,'','#produtos')}},{once:true})
+}
+let design,deadline,toolIndex
+function studio(){
+design=structuredClone(draft.style||{})
+document.body.insertAdjacentHTML('beforeend',`<div id=studio><div class="toolbar pair"><div class=row>${ib('arrow-left','leaveStudio()','Voltar ao produto')}<div><h3>Editor de estilo do checkout</h3><small>${esc(draft.name)}</small></div></div><div class=row><small id=state>Pronto</small>${btn('Restaurar padrão','resetDesign()')}${btn('Copiar estilo de outro','copyDesign()')}${btn('Ver checkout','checkout(draft.id,true)')}${btn('Salvar estilo','saveDesign()','','primary')}</div></div><div class=work><div id=stage></div><div id=tools></div></div></div>`)
+deadline=0;toolsTab(0);paint(true)
+}
+function leaveStudio(){if($('#state').textContent==='Alterações pendentes'&&!confirm('Descartar alterações de estilo?'))return;$('#studio').remove();editor(1);if(location.hash.startsWith('#editor-'))history.replaceState(null,'','#produtos')}
+function paint(restart=false){
+let pos=$('#stage .pay')?.scrollTop||0
+if(restart||!deadline)deadline=Date.now()+60000*Math.min(60,Math.max(.1,+(design.minutes??7.75)))
+renderPay($('#stage'),draft,design,deadline);$('#stage .pay').scrollTop=pos
+}
+function changed(restart=false){$('#state').textContent='Alterações pendentes';paint(restart)}
+function saveDesign(){
+if(!$('#settings').reportValidity())return
+draft.style=structuredClone(design)
+if(product(draft.id)){
+product(draft.id).style=structuredClone(design)
+if(!persist())return
+$('#state').textContent='Salvo';toast('Estilo salvo neste navegador')
+}else{$('#state').textContent='No rascunho';toast('Salve o produto para concluir.')}
+}
+function resetDesign(){design={};toolsTab(0);changed(true)}
+function copyDesign(){
+let items=products.filter(p=>!p.trash&&p.id!==draft.id)
+modal('Copiar estilo',items.length?'<div class=stack><select id=sourceStyle>'+items.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select>'+btn('Copiar','applyDesign()','copy','primary')+'</div>':'<p>Nenhum outro produto disponível.</p>')
+}
+function applyDesign(){let p=product($('#sourceStyle').value);design=structuredClone(p.style||{});dlg.close();toolsTab(0);changed(true)}
+function toolsTab(i){
+toolIndex=i
+let s={...defaults(draft),...design}
+const block=(t,body)=>'<div class=card><h3>'+t+'</h3>'+body+'</div>'
+const toggle=(t,k)=>`<label class=pair>${t}<input type=checkbox name="${k}" ${s[k]?'checked':''}></label>`
+const colors=o=>Object.entries(o).map(([k,t])=>`<label class=pair><input type=color name="${k}" value="${esc(s[k])}"><span class=grow>${t}</span><code>${esc(s[k])}</code></label>`).join('')
+$('#tools').innerHTML='<div class=row>'+['Aparência','Imagens','Alertas'].map((t,n)=>btn(t,'toolsTab('+n+')',['palette','image','bell'][n],n===i?'active':'plain')).join('')+'</div><form id=settings onsubmit="event.preventDefault()">'+[
+()=>block('Vídeo de vendas',field('Link do vídeo','video',s.video,'url','placeholder="YouTube, Vimeo ou MP4"')+sel('Posição do vídeo','position',['Acima do banner','Abaixo do banner','Após o resumo'],s.position))+
+block('Cronômetro de urgência',toggle('Exibir cronômetro','clock')+field('Texto do cronômetro','caption',s.caption)+field('Tempo inicial (minutos)','minutes',s.minutes,'number','min=0.1 max=60 step=any required')+colors({timerColor:'Cor da barra'}))+
+block('Paleta de cores',colors(palette))+block('Comparação de preço',toggle('Ancoragem de preço','anchor')+field('Preço anterior (R$)','original',s.original,'number','min=0 step=.01'))+block('Layout dos order bumps',sel('Organização','layout',['Vertical','Horizontal'],s.layout))+block('Cores dos order bumps',colors(obColors)),
+()=>block('Depoimentos em imagem','<label class=drop>'+I('cloud-upload')+'Clique para enviar<small>JPG, PNG ou WEBP • até 1 MB</small><input type=file hidden multiple accept="image/png,image/jpeg,image/webp" onchange="uploadQuotes(this)"></label>'+s.pics.map((src,j)=>'<div class=pair><img class=thumb src="'+esc(src)+'">'+ib('trash-2','design.pics.splice('+j+',1);toolsTab(1);changed()','Excluir imagem')+'</div>').join(''))+block('Layout das imagens',sel('Exibição','gallery',['Empilhadas','Carrossel'],s.gallery)),
+()=>block('Notificações de prova social',toggle('Ativar notificações','alerts')+'<small>Alertas de demonstração identificados como exemplos.</small>')+block('Lista de compradores',area('Nomes e locais, um por linha','names',s.names)+field('Intervalo (segundos)','interval',s.interval,'number','min=3 required'))+block('Gerador automático',toggle('Masculino','male')+toggle('Feminino','female')+toggle('Cidades','cities')+btn('Gerar 15 exemplos','generateNames()','zap','primary'))
+][i]()+'</form>'
+$('#settings').oninput=e=>{
+let x=e.target;if(!x.name)return
+design[x.name]=x.type==='checkbox'?x.checked:x.value
+if(x.type==='color')x.parentElement.querySelector('code').textContent=x.value
+changed(x.name==='minutes'||x.name==='clock')
+}
+}
+async function uploadQuotes(el){
+let files=[...el.files]
+if(files.some(f=>f.size>1e6||!['image/jpeg','image/png','image/webp'].includes(f.type)))return toast('Use JPG, PNG ou WEBP até 1 MB.')
+let pics=await Promise.all(files.map(readImage))
+design.pics=[...(design.pics||[]),...pics];toolsTab(1);changed();$('#stage .pay').scrollTop=1e6
+}
+function generateNames(){
+const s={...defaults(draft),...design}
+let names=[...(s.male?['Caio','Leo','João','Davi','Rui','Arthur','Pedro','Lucas']:[]),...(s.female?['Ana','Lia','Eva','Bia','Mia','Laura','Julia','Alice']:[])]
+if(!names.length)return toast('Escolha pelo menos um grupo de nomes.')
+design.names=range(15).map(i=>names[i%names.length]+' '+String.fromCharCode(65+i)+'.'+(s.cities?', '+['Brasília','Recife','Salvador','Curitiba','São Paulo'][i%5]:'')).join('\n')
+toolsTab(2);changed()
+}
+
 function people(){root.innerHTML=head(pages[page],'Dados de demonstração')+section('Participantes',table('Nome|Produto|Situação',subs.slice(0,8).map(x=>[x.client,seed[3],tag(x.status==='Em dia'?'Ativo':'Inativo')])))}
 const groups=[{'Dados pessoais':{Nome:'Conta demo',CPF:'•••.•••.•••-••',Nascimento:'—'},Endereço:{Endereço:'—','Cidade / Estado':'—'}},{Credenciais:{'E-mail':'demo@example.com',WhatsApp:'—'}},{'Taxas simuladas':{'Por venda':'R$ 0,99','Order bump':'R$ 0,50'},'Canais de atendimento':{'E-mail de suporte':'suporte@example.com',WhatsApp:'—','Rede social':'—'}}]
 let prefs=[true,false]
@@ -374,6 +600,10 @@ $('dialog form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);co
 function simulate(){let id=$('[name=testProd]').value;$('#log').innerHTML=table('Etapa|Destino|Evento|Atribuição',Object.entries(configs).flatMap(([i,c])=>c.scope==-1||c.scope==id?c.events.map(n=>[({PageView:'Página aberta',InitiateCheckout:'Clique no checkout','sale.pending':'Pix gerado','sale.approved':'Pagamento aprovado',Purchase:'Pagamento aprovado','sale.refunded':'Reembolso'})[n],apps[i][0],esc(n),c.utm?'UTMs + fbp/fbc':'—']):[]))}
 pages.push('Upsells','Depoimentos');symbols.push('trending-up','message-square-quote')
 function openRoute(){
+ $('#studio')?.remove()
+ const styleRoute=location.hash.match(/^#editor-(\d+)$/)
+ if(styleRoute&&product(+styleRoute[1])){go(1);edit(+styleRoute[1]);editor(1);studio();return}
+
  const match=location.hash.match(/^#checkout-([0-9]+)$/)
  if(match){go(1);const p=product(Number(match[1]));if(p&&!p.trash)checkout(p.id);else toast('Produto indisponível neste navegador.')}
  else if(location.hash==='#novo-depoimento'){go(11);review()}
