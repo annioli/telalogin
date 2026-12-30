@@ -338,6 +338,54 @@ dialog:has(.awardView){width:min(550px,96vw)}
 #obRows svg{width:16px;height:16px}
 @media(max-width:960px){.obBody{grid-template-columns:100%}.obPreview{border-left:none;border-top:1px solid var(--line)}#bp{max-width:430px}.obBody .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:610px){#bump{padding:15px}.obBody .grid,.obBody .two{grid-template-columns:100%}.obSearch{width:100%}.obSearch input{flex:1}.obPreview{padding:14px}#bp{padding:12px}#obRows table,#obRows tbody{display:block}#obRows thead{display:none}#obRows tr{display:grid;grid-template-columns:auto auto 1fr;padding:13px;align-items:center;border-bottom:1px solid var(--line)}#obRows tr td:nth-child(n){width:auto;padding:4px;border:0;white-space:normal;overflow-wrap:anywhere}#obRows td:nth-child(-n+2){grid-column:1/-1}#obRows td:nth-child(3):before{content:'Ordem ' }#obRows td:last-child .row{justify-content:flex-end}}
+body{padding-left:204px}
+aside{width:204px;padding:0;overflow:hidden;background:#0f182b;color:#e8f0ff;--mut:#a9b6cb;--line:#27334a;--field:#111c30;color-scheme:dark}
+.light aside{background:#f8faff;color:#142447;--mut:#4c607e;--line:#d9e2ed;--field:white;color-scheme:light}
+aside .logo{min-height:55px;font-size:16px;letter-spacing:-.7px;padding:10px 13px 10px 21px;gap:9px}
+aside .logo svg{width:25px;flex:none}
+aside .logo button{margin-left:auto;padding:6px}
+aside .logo button svg{width:16px}
+aside nav{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#63779744 transparent;padding:11px 10px 9px;min-height:0;overscroll-behavior:contain}
+aside nav button{background:transparent;color:var(--mut);padding:6px 12px;gap:11px;min-height:33px;margin:0 0 2px;border:0;border-radius:7px;font-size:11.5px;font-weight:450;line-height:1.4;text-align:left;transform:none}
+aside nav button:hover,aside .footUser:hover,aside .railGoal:hover,aside .appInfo:hover{transform:none;color:inherit;background:#5679c721}
+aside nav .active,aside nav .active:hover{background:linear-gradient(100deg,#1e45be,#2349b8);box-shadow:inset 0 1px #ffffff14,0 2px 6px #0c2b8728}
+aside nav svg{width:17px;height:17px;stroke-width:1.65}
+aside .groupToggle svg:last-child{width:13px;margin-left:auto;transition:transform .2s}
+aside .groupToggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+aside .subnav{margin:1px 0 4px 12px;padding-left:6px;border-left:1px solid var(--line)}
+aside .subnav button{min-height:29px;font-size:10.8px;padding:5px 2px 5px 8px;gap:10px}
+aside .newLabel{margin-left:auto;background:#367dff;color:white;font-size:9px;font-weight:650;letter-spacing:.45px;border-radius:12px;padding:2px 6px}
+.railBottom{display:grid;gap:10px;padding:8px 10px 11px}
+.railGoal,.appInfo{display:block;width:100%;text-align:left;border:1px solid #8498b532;background:linear-gradient(115deg,#869bb32b,#879ca518);border-radius:11px;padding:8px;color:inherit;font-weight:400}
+aside .pair{gap:4px}
+.railBottom small{font-size:10px}
+.railBottom .accent{color:#80adff}.light .railBottom .accent{color:#2056c0}
+.railGoal .progress{margin:10px 0 6px;background:#91a9c235;height:5px}
+.railGoal .progress div{background:#347eff}
+.railAmount{display:block;margin-top:10px;font-size:14px;font-weight:600}
+.railAmount small{font-weight:400}
+.appInfo .row{flex-wrap:nowrap;gap:8px}
+.appInfo .row>svg{color:#4f94ff;background:#2c73ff15;border-radius:6px;padding:5px;width:28px;height:30px}
+.appInfo b,.railProfile b{display:block;font-size:12px;font-weight:550}
+.appInfo small,.railProfile small{display:block;font-size:10px}
+.appInfo .platforms{display:flex;gap:5px;margin-top:10px}
+.platforms span{display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 2px;flex:1;border:1px solid #839abc45;border-radius:6px;font-size:10px}
+.platforms svg{width:13px;height:13px}
+.railProfile{display:flex;align-items:center;gap:3px;min-height:48px;padding:6px 12px;border-top:1px solid var(--line)}
+aside .footUser{padding:2px;flex:1;justify-content:flex-start;text-align:left;background:none;border:0;color:inherit}
+.footUser .avatar{width:31px;height:31px;font-size:12px;background:linear-gradient(140deg,#3c78ff,#039caa)}
+.railProfile .tiny,.railProfile a{background:none;border:none;padding:7px;color:var(--mut)}
+.railProfile svg{width:15px;height:15px}
+@media(min-width:1121px){
+body.narrow{padding-left:66px}.narrow aside{width:66px}.narrow aside .logo{padding:10px;justify-content:center}
+.narrow aside .logo>svg,.narrow aside span:not(.avatar),.narrow aside .groupToggle svg:last-child,.narrow aside .railBottom,.narrow aside .railProfile>:not(.footUser){display:none}
+.narrow aside .logo button{margin:0}.narrow aside nav button,.narrow .footUser{justify-content:center;padding:9px}
+.narrow aside .subnav{padding:0;border:0;margin:0}
+.narrow .railProfile{padding:6px}
+}
+@media(max-width:1120px){body{padding-left:0}aside{width:min(255px,88vw)}.open #veil{z-index:4}.open{overflow:hidden}.open aside{z-index:5}}
+@media(max-height:755px){.appInfo{display:none}.railGoal{padding:8px 10px}.railAmount{margin-top:3px}.railGoal .progress{margin:5px 0}.railBottom{padding:5px 10px}.railProfile{min-height:47px;padding:6px 12px}aside .logo{min-height:49px}}
+@media(max-height:490px){.railBottom{display:none}}
 </style>
 <body><div id="veil" onclick="document.body.classList.remove('open')"></div><aside></aside><header></header><main></main><dialog></dialog><div id="toast" role="status"></div>
 <script>
@@ -377,13 +425,77 @@ const paid=a=>a.filter(x=>x.status==='Pago'), net=a=>sum(paid(a))-paid(a).length
 const pages=['Visão geral','Produtos','Vendas','Saldo','Assinaturas','Afiliados','Membros','Order bumps','Integrações','Meu perfil']
 const symbols=['layout-dashboard','package','shopping-cart','wallet','repeat','users','graduation-cap','zap','blocks','settings']
 let page=0,period=14,pid=-1,tab=0,offset=0,visible=[],more=10,barMode=false
+Object.assign(icons,{"panel-left": "<svg class=\"lucide lucide-panel-left\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M9 3v18\" /> </svg>", "megaphone": "<svg class=\"lucide lucide-megaphone\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" /> <path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\" /> <path d=\"M8 6v8\" /> </svg>", "files": "<svg class=\"lucide lucide-files\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\" /> <path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\" /> <path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\" /> </svg>", "link-2": "<svg class=\"lucide lucide-link-2\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M9 17H7A5 5 0 0 1 7 7h2\" /> <path d=\"M15 7h2a5 5 0 1 1 0 10h-2\" /> <line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\" /> </svg>", "smartphone": "<svg class=\"lucide lucide-smartphone\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" /> </svg>", "log-out": "<svg class=\"lucide lucide-log-out\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> </svg>", "book-open": "<svg class=\"lucide lucide-book-open\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /> </svg>", "users": "<svg class=\"lucide lucide-users\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> </svg>", "layout-grid": "<svg class=\"lucide lucide-layout-grid\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" /> </svg>", "shield-alert": "<svg class=\"lucide lucide-shield-alert\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" /> </svg>", "message-square-reply": "<svg class=\"lucide lucide-message-square-reply\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.7.7 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\" /> <path d=\"M16 14v-1a2 2 0 0 0-2-2H8\" /> <path d=\"m11 8-3 3 3 3\" /> </svg>", "play": "<svg class=\"lucide lucide-play\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" /> </svg>"})
+let expandedNav={marketing:true,tools:true}
+const railNames=['Dashboard','Produtos','Vendas','Saldo','Assinatura','Meus afiliados','Membros','Order Bumps','Integrações','Meu perfil','Upsells','Depoimentos','Conquistas']
+const railIcons=['layout-dashboard','package','shopping-cart','wallet','repeat','users','book-open','zap','link-2','user','trending-up','message-square-quote','trophy']
+function railToggle(){
+ if(matchMedia('(max-width:1120px)').matches){document.body.classList.remove('open');$('header .mobile').focus();return}
+ document.body.classList.toggle('narrow')
+ const isSmall=document.body.classList.contains('narrow')
+ const control=$('#railControl')
+ control.title=isSmall?'Expandir menu':'Recolher menu'
+ control.setAttribute('aria-label',control.title)
+ try{localStorage.zentryRail=isSmall?'1':'0'}catch{}
+ drawRoute()
+}
+function railGroup(key){
+ if(document.body.classList.contains('narrow')&&innerWidth>1120){railToggle();expandedNav[key]=false}
+ expandedNav[key]=!expandedNav[key]
+ $('#'+key+'Toggle').setAttribute('aria-expanded',expandedNav[key])
+ $('#'+key+'Links').hidden=!expandedNav[key]
+ if(expandedNav[key])$('#'+key+'Links').scrollIntoView({block:'nearest'})
+}
+function railApp(){modal('Zentry Pay no celular','<p>Abra o painel no navegador do celular. Para criar um atalho, use “Adicionar à Tela de Início” no menu do navegador.</p><p>Os aplicativos para iOS e Android ainda não estão disponíveis nas lojas.</p>'+btn('Fechar','dlg.close()','','primary space'))}
+function railInfo(key){
+ const info={
+ pages:['Páginas','Acesse a prévia dos checkouts na coluna Links de Produtos.','Ver produtos',1],
+ credits:['Créditos de comunicação','Consulte o saldo de comunicações da demonstração na área financeira.','Ver saldo',3],
+ transparent:['Checkout transparente','Veja os pedidos da demonstração que passaram pelo checkout transparente.','Ver pedidos',2],
+ med:['Disputas (MED)','Nenhuma disputa cadastrada nesta demonstração.','Ver vendas',2],
+ recovery:['Recuperação de carrinho','O indicador Valor recuperado mostra as vendas recuperadas no período selecionado.','Ver indicadores',0]
+ }[key]
+ modal(info[0],'<p>'+info[1]+'</p>'+btn(info[2],key==='transparent'?`go(2);$('#filters [name=channel]').value='Transparente';filterSales()`:'go('+info[3]+')','arrow-right','primary space'))
+}
+function drawRail(n){
+ const container=$('aside'),scroll=container.querySelector('nav')?.scrollTop||0
+ if([7,10,11].includes(n))expandedNav.marketing=true
+ const link=(name,icon,action,active=false,badge=false)=>`<button title="${name}" aria-label="${name}" ${active?'class=active aria-current=page':''} onclick="${action}">${I(icon)}<span>${name}</span>${badge?'<span class=newLabel>NOVO</span>':''}</button>`
+ const item=i=>link(railNames[i],railIcons[i],'go('+i+')',n===i,i===11)
+ const group=(key,t,icon,body)=>`<button class=groupToggle id="${key}Toggle" title="${t}" aria-label="${t}" aria-controls="${key}Links" aria-expanded="${expandedNav[key]}" onclick="railGroup('${key}')">${I(icon)}<span>${t}</span>${I('chevron-down')}</button><div id="${key}Links" class=subnav ${expandedNav[key]?'':'hidden'}>${body}</div>`
+ const extra=(t,s,key)=>link(t,s,`railInfo('${key}')`)
+ const next=nextPrize(),goal=milestones[next<0?7:next],amount=revenue(),ratio=Math.min(100,amount/goal[0]*100)
+ const short=v=>v.toLocaleString('pt-BR',{notation:'compact',maximumFractionDigits:1})
+ const toggleLabel=innerWidth<=1120?'Fechar menu':document.body.classList.contains('narrow')?'Expandir menu':'Recolher menu'
+ container.innerHTML=`<div class=logo>${logo}<span>Zentry Pay</span>${ib('panel-left','railToggle()',toggleLabel).replace('<button','<button id=railControl')}</div>
+ <nav aria-label="Menu principal">${[0,1,2,3,4,5,6].map(item).join('')}
+ ${group('marketing','Marketing','megaphone',[7,10,11].map(item).join('')+extra('Páginas','files','pages'))}
+ ${item(8)}
+ ${group('tools','Mais ferramentas','layout-grid',extra('Créditos de comunicação','wallet','credits')+extra('Checkout transparente','wallet','transparent')+extra('Disputas (MED)','shield-alert','med')+extra('Recuperação de carrinho','message-square-reply','recovery'))}
+ ${item(12)}</nav>
+ <div class=railBottom>
+ <button class=railGoal onclick="go(12)" aria-label="Ver recompensas"><span class=pair><small>Progresso</small><small class=accent>Recompensas ↗</small></span>
+ <span class=railAmount>${M(amount)} <small>/ R$ ${short(goal[0])}</small></span>
+ <div class=progress><div style="width:${ratio}%"></div></div>
+ <span class=pair><small class=accent>${Math.floor(ratio)}% concluído</small><small>${next<0?'Concluído':V('Faltam R$ '+short(goal[0]-amount))}</small></span></button>
+ <button class=appInfo onclick="railApp()"><span class=row>${I('smartphone')}<span><b>App Zentry Pay</b><small>Acesse pelo celular</small></span></span><span class=platforms><span>${I('smartphone')} iOS</span><span>${I('play')} Android</span></span></button></div>
+ <div class=railProfile><button class=footUser title="Minha conta" onclick="account()"><span class=avatar>ZP</span><span><b>Minha conta</b><small>Usuário</small></span></button>${ib('user','go(9)','Meu perfil')}<a href="index.html" title="Sair" aria-label="Sair">${I('log-out')}</a></div>`
+ const nav=container.querySelector('nav')
+ nav.scrollTop=scroll
+ const active=nav.querySelector('.active')
+ if(active)active.scrollIntoView({block:'nearest'})
+}
+try{if(localStorage.zentryRail==='1')document.body.classList.add('narrow')}catch{}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open)document.body.classList.remove('open')})
+matchMedia('(max-width:1120px)').addEventListener('change',()=>{document.body.classList.remove('open');drawRail(page)})
+
 function go(n){
 root.onpointerdown=null
-if(n!==7&&location.hash==='#order-bumps')history.replaceState(null,'',location.pathname)
+if((n!==10&&location.hash==='#upsells')||(n!==7&&location.hash==='#order-bumps'))history.replaceState(null,'',location.pathname)
 
 if(location.hash==='#clicktracking'||location.hash==='#integracoes')history.replaceState(null,'',n===8?'#integracoes':location.pathname)
 page=n;tab=offset=0;dlg.close();document.body.classList.remove('open');window.scrollTo(0,0)
-$('aside').innerHTML=`<div class=logo>${logo}Zentry Pay</div><nav>${[0,1,2,3,4,12,5,6,7,10,11,8,9].map(i=>({0:'<small>PRINCIPAL</small>',5:'<small>GESTÃO</small>',7:'<small>MARKETING</small>',9:'<small>CONTA</small>'}[i]||'')+btn(pages[i],'go('+i+')',symbols[i],i===page?'active':'')).join('')}</nav><div class=grow></div>${goalLink()}`
+drawRail(n)
 $('header').innerHTML=ib('menu',"document.body.classList.toggle('open')",'Menu').replace('plain','plain mobile')+`<b class=desktop>${n===7?'<span class=mut>Dashboard　›　Marketing　›　</span>Order Bumps':pages[n]}</b><div class=grow></div><span class="tag blue">Demonstração</span>`+ib('sun',"document.body.classList.toggle('light')",'Alternar tema')+ib('eye',"document.body.classList.toggle('mask')",'Ocultar valores')+ib('bell',`modal('Notificações','<p>Uma nova venda de demonstração foi aprovada.</p>')`,'Notificações')+btn('<span class=avatar>ZP</span><span class=hide-sm>Minha conta</span>'+I('chevron-down'),'account()','','plain')
 ;[dashboard,catalog,orders,balance,subscriptions,people,people,offers,integrations,profile,upsells,testimonials,achievements][n]()
 }
@@ -915,6 +1027,7 @@ function openRoute(){
  if(location.hash==='#clicktracking'){go(8);clickPage();return}
  if(location.hash==='#integracoes'){go(8);return}
  if(location.hash==='#order-bumps'){go(7);return}
+ if(location.hash==='#upsells'){go(10);return}
  const styleRoute=location.hash.match(/^#editor-(\d+)$/)
  if(styleRoute&&product(+styleRoute[1])){go(1);edit(+styleRoute[1]);editor(1);studio();return}
 
