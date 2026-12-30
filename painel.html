@@ -386,6 +386,62 @@ body.narrow{padding-left:66px}.narrow aside{width:66px}.narrow aside .logo{paddi
 @media(max-width:1120px){body{padding-left:0}aside{width:min(255px,88vw)}.open #veil{z-index:4}.open{overflow:hidden}.open aside{z-index:5}}
 @media(max-height:755px){.appInfo{display:none}.railGoal{padding:8px 10px}.railAmount{margin-top:3px}.railGoal .progress{margin:5px 0}.railBottom{padding:5px 10px}.railProfile{min-height:47px;padding:6px 12px}aside .logo{min-height:49px}}
 @media(max-height:490px){.railBottom{display:none}}
+
+.ob .obPanel{margin-top:22px;border-radius:14px;box-shadow:0 6px 22px #0000000a}
+.ob .obTop{font-size:15px;padding:15px 22px;gap:12px}
+.ob .obTop>svg,.ob .obTop .row>svg{width:28px;height:28px;padding:5px;background:#478aff1a;color:#5795ff;border-radius:8px}
+.ob .obTop label.obSearch{margin:0;gap:8px;flex-wrap:nowrap}
+.obSearch input[type=search]{margin:0;min-width:0;font-size:13px;padding:10px 0}
+.obSearch:focus-within,.obPicker>button[aria-expanded=true]{border-color:#498aff}
+.ob .obBody{grid-template-columns:minmax(0,1fr) clamp(322px,28%,420px)}
+.obPreview{background:linear-gradient(150deg,#498aff09,transparent);padding:23px 20px}
+.obPreview>.row{font-size:14px;font-weight:600}
+.obPreview svg{color:#5795ff}
+.obPreview #bp{background:transparent;margin:18px 0 0;padding:0;border:none}
+#bp .obMini{opacity:1;margin:0;font-size:13px;line-height:1.5;padding:16px;border-radius:11px}
+#bp .obMini span{font-size:12px;margin:5px 0 9px}
+.obPreview p{font-size:12px;line-height:1.6;margin:14px 2px;color:var(--mut)}
+#bump :is(input:not([type=checkbox]),select),.obPicker>button{height:42px}
+#bump textarea{min-height:74px}
+#bump label,.obPicker{font-size:13px}
+#bump .obActions{gap:10px}
+#obCount{font-size:12px;display:inline-grid;place-items:center;background:#508aff20;color:var(--blue);min-width:23px;border-radius:20px;padding:3px 7px}
+#obRows,#obRows>.scroll{overflow:visible;margin:0}
+#obRows table{table-layout:fixed;white-space:normal}
+#obRows :is(th,td){padding:14px 22px;text-align:left;overflow-wrap:anywhere;font-size:13px}
+#obRows th{color:var(--mut);font-size:11px;letter-spacing:.04em;background:#7996cb0a}
+#obRows :is(td,th):nth-child(3){width:90px;text-align:center;padding-inline:6px}
+#obRows :is(td,th):nth-child(4){width:105px;text-align:center;padding-inline:5px}
+#obRows :is(td,th):nth-child(5){width:115px;text-align:right;padding-left:4px}
+#obRows td:last-child .row{justify-content:flex-end;gap:8px}
+#obRows .tiny{padding:8px;border:1px solid var(--line);border-radius:8px}
+#obRows .tiny:hover{color:#568cff;background:#568cff12}
+#obRows .tiny:last-child:hover{color:#ff7486;background:#ff74861a}
+#obRows .target{display:flex;gap:10px;align-items:center}
+#obRows .target svg{flex:none;color:#5795ff}
+#obRows .target small{display:block;margin-top:4px;color:var(--mut);font-size:12px}
+#obRows .nothing{padding:32px;text-align:center;color:var(--mut)}
+#obRows tr:last-child td{border-bottom:0}
+@media(max-width:1000px){.ob .obBody{grid-template-columns:100%}.obPreview{border:0;border-top:1px solid var(--line)}}
+@media(max-width:740px){
+.ob .obTop,.obPreview{padding:15px}
+.ob .obSearch{width:100%}
+.ob .obSearch input{flex:1}
+#obRows table,#obRows tbody{display:block}
+#obRows thead{display:none}
+#obRows tr{display:grid;grid-template-columns:auto auto 1fr;padding:15px;gap:12px 8px;align-items:center;border-bottom:1px solid var(--line)}
+#obRows tr:last-child{border:0}
+#obRows tr td:nth-child(n){width:auto;text-align:left;padding:0;border:0;min-width:0;white-space:normal}
+#obRows td:nth-child(-n+2){grid-column:1/-1}
+#obRows td:nth-child(-n+2):before{display:block;margin-bottom:5px;color:var(--mut);font-size:11px}
+#obRows td:first-child:before{content:'Quando comprar'}
+#obRows td:nth-child(2):before{content:'Oferecer'}
+#obRows td:nth-child(3):before{content:'Ordem '}
+#obRows td:last-child .row{gap:4px}
+#obRows .target svg{display:none}
+#bump .grid,#bump .two{grid-template-columns:100%}
+#bp .obMini{padding:12px}
+}
 </style>
 <body><div id="veil" onclick="document.body.classList.remove('open')"></div><aside></aside><header></header><main></main><dialog></dialog><div id="toast" role="status"></div>
 <script>
@@ -773,8 +829,8 @@ function offers(i=-1){
  <label>Descrição persuasiva (opcional)<textarea name=description maxlength=1000 placeholder="Ex.: Adicione este item ao seu pedido agora com 50% de desconto.">${esc(b.description)}</textarea></label>
  <div class=grid>${field('Preço de comparação','compare',b.compare,'number','min=0 step=.01 placeholder="R$ 97,00"')}${field('Ordem de exibição','order',b.order??0,'number','min=0 required')}<label>Status inicial<select name=status><option value=Ativo>Ativo (rodando)</option><option value=Inativo ${b.status==='Inativo'?'selected':''}>Inativo (pausado)</option></select></label></div>
  <div class="row end obActions"><span class=grow role=alert style="color:#fa8291"></span>${btn('Cancelar','offers()')}<button class=primary>Salvar oferta</button></div></form>
- <div class=obPreview><div class=row>${I('monitor-smartphone')} Como o cliente verá no checkout</div><div id=bp></div></div></div></div>
- <div class="obPanel obList"><div class="pair obTop"><div class=row>${I('list')} Minhas ofertas</div><label class="row obSearch">${I('search')}<input type=search aria-label="Buscar oferta" placeholder="Buscar oferta..." oninput="bumpList()"></label></div><div id=obRows></div></div></div>`
+ <div class=obPreview><div class=row>${I('monitor-smartphone')} Prévia do checkout</div><div id=bp></div><p>Selecione o produto ofertado para visualizar o preço e testar a seleção no checkout.</p></div></div></div>
+ <div class="obPanel obList"><div class="pair obTop"><div class=row>${I('list')} Minhas ofertas <span id=obCount></span></div><label class="row obSearch">${I('search')}<input type=search aria-label="Buscar oferta" placeholder="Buscar oferta..." oninput="bumpList()"></label></div><div id=obRows></div></div></div>`
  let target=b.target??''
  const f=$('#bump'),msg=f.querySelector('[role=alert]')
  const selected=()=>new FormData(f).getAll('source')
@@ -813,7 +869,9 @@ function offers(i=-1){
 function bumpList(){
  const q=cleanName($('.obSearch input').value)
  const rows=bumps.map((b,j)=>({b,j})).filter(({b})=>cleanName([product(b.source)?.name,product(b.target)?.name,b.title,b.description].join(' ')).includes(q)).sort((a,b)=>a.b.order-b.b.order)
- $('#obRows').innerHTML=table('Quando comprar|Oferecer|Ordem|Status|Ações',rows.map(({b,j})=>[nameOf(b.source),'<div class=row>'+I('corner-down-right')+nameOf(b.target)+'</div>',esc(b.order),tag(b.status),'<div class=row>'+ib('pencil','offers('+j+')','Editar oferta')+ib('trash-2','deleteBump('+j+')','Excluir oferta')+'</div>']))
+ $('#obCount').textContent=rows.length
+ if(!rows.length){$('#obRows').innerHTML='<div class=nothing>'+(q?'Nenhuma oferta encontrada para essa busca.':'Nenhuma oferta cadastrada.')+'</div>';return}
+ $('#obRows').innerHTML=table('Quando comprar|Oferecer|Ordem|Status|Ações',rows.map(({b,j})=>[nameOf(b.source),'<div class=target>'+I('corner-down-right')+'<div>'+nameOf(b.target)+(product(b.target)?'<small>'+money(priceOf(product(b.target)))+'</small>':'')+'</div></div>',esc(b.order),tag(b.status),'<div class=row>'+ib('pencil','offers('+j+');document.getElementById(\'pick-source\').focus()','Editar oferta')+ib('trash-2','deleteBump('+j+')','Excluir oferta')+'</div>']))
 }
 function deleteBump(j){
  modal('Excluir oferta?',`<p>${nameOf(bumps[j].source)} → ${nameOf(bumps[j].target)}</p><div class="row end space">${btn('Cancelar','dlg.close()')}${btn('Excluir','bumps.splice('+j+',1);persist();dlg.close();offers()','trash-2','primary')}</div>`)
