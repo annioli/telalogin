@@ -287,6 +287,57 @@ dialog:has(.awardView){width:min(550px,96vw)}
 .ctBox summary{cursor:pointer;color:var(--mut);font-size:13px}
 @media(max-width:1050px){.ctProducts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.ctTitle h1{font-size:19px}.ctTitle{gap:10px}.ctTitle .tile{width:36px;height:36px}.ctBox form{padding:0 13px 14px}.ctBox h3{padding:15px}.ctBox .two,.ctProducts{grid-template-columns:minmax(0,1fr)}.ctProducts{gap:7px}.ctBox .two>*{min-width:0}.ctBox .ctInput input{min-width:0}.ctSave .primary{flex:1}.ctBox{margin-top:17px}}
+#obRows td:last-child .row{flex-wrap:nowrap;gap:4px}#obRows th:last-child{text-align:right}
+.obTop .obSearch input[type=search]{width:195px;margin:0;padding:8px 0;background:none}.obTop .obSearch{flex-wrap:nowrap}@media(max-width:610px){.obPicker .obMenu{position:static;margin-top:4px}.obTop .obSearch input[type=search]{width:100%}}
+.ob h1{font-size:24px}.ob p{font-size:13px}
+.obPanel{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:26px}
+.obTop{padding:15px 20px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.obTop svg{color:var(--blue);width:16px;height:16px}
+.obBody{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,22%,370px)}
+#bump{padding:22px;display:grid;gap:18px;min-width:0}
+#bump .two,#bump .grid{margin:0}
+#bump label,.obPicker{font-size:12px;min-width:0}
+#bump :is(textarea,select,input:not([type=checkbox])),.obPicker>button{font-size:13px;padding:10px 12px;border-radius:7px;width:100%;margin-top:6px}
+#bump textarea{min-height:62px;resize:vertical}
+.obPicker{position:relative}
+.obPicker>button{justify-content:space-between;text-align:left;font-weight:400;min-height:42px}
+.obPicker>button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obMenu{position:absolute;top:100%;left:0;right:0;background:var(--panel);border:1px solid var(--line);padding:10px;z-index:3;box-shadow:0 14px 25px #0004;border-radius:10px}
+.obMenu>div{max-height:180px;overflow:auto;margin-top:6px}
+.obMenu label{display:flex;gap:8px;align-items:center;padding:8px 4px;cursor:pointer}
+.obMenu label[hidden]{display:none}
+.obMenu input[type=checkbox]{flex:none}
+.obMenu button{display:block;text-align:left;width:100%;border:0;background:none;font-size:13px;overflow-wrap:anywhere}
+.obMenu label:hover,.obMenu button:hover{background:#428aff19}
+.obMenu button[hidden]{display:none}
+.obActions{border-top:1px solid var(--line);padding-top:16px}
+.obActions button{border-radius:7px}
+.obPreview{border-left:1px solid var(--line);padding:21px 18px;font-size:12px;min-width:0}
+#bp{background:var(--bg);border:1px dashed var(--line);border-radius:11px;padding:18px;margin-top:16px}
+.obMini,.pay .extras label.obMini{display:grid;grid-template-columns:44px minmax(0,1fr) 17px;align-items:start;gap:10px;padding:14px;background:var(--obBg,#f8fafc);color:var(--obTitle,#182238);border:1px solid transparent;cursor:pointer;border-radius:8px;font-size:12px;overflow-wrap:anywhere;line-height:1.45}
+.obMini .cover{width:44px;height:44px;border-radius:6px;background:#07152f}
+.obMini .cover svg{width:28px;height:auto}
+.obMini span{display:block;margin:4px 0;color:var(--obDesc,#64748b);font-size:11px;white-space:pre-wrap}
+.obMini strong{color:var(--obPrice,#009570)}
+.obMini input[type=checkbox],.pay .extras .obMini input[type=checkbox]{appearance:none;position:static;opacity:1;background:var(--obOff,white);border:1px solid #9caabd;padding:0;width:17px;height:17px;border-radius:4px;margin:0;display:grid;place-items:center;cursor:pointer}
+.obMini input:checked,.pay .extras .obMini input:checked{background:var(--obOn,#2767ff);border-color:var(--obOn,#2767ff)}
+.obMini input:checked:after{content:'✓';color:var(--obOnText,white);font-weight:bold;line-height:1}
+.obMini:has(:checked){border-color:var(--obOn,#2767ff)}
+.obMini:has(:disabled){opacity:.62;cursor:default}
+.obSearch{border:1px solid var(--line);background:var(--field);border-radius:7px;padding:0 10px;max-width:100%}
+.obSearch svg{color:var(--mut)}
+.obSearch input{padding:8px 0;border:0;background:none;width:190px;font-weight:400}
+.obList .obTop{padding:12px 20px}
+#obRows{overflow:auto;border-radius:0 0 12px 12px}
+#obRows th{border-top:0;font-weight:500}
+#obRows td{padding:11px 19px;font-size:12px}
+#obRows :is(td,th):nth-child(n+3){width:1%}
+#obRows .tag{font-size:11px}
+#obRows .tag:before{content:'●';font-size:8px}
+#obRows .tiny{padding:5px}
+#obRows svg{width:16px;height:16px}
+@media(max-width:960px){.obBody{grid-template-columns:100%}.obPreview{border-left:none;border-top:1px solid var(--line)}#bp{max-width:430px}.obBody .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:610px){#bump{padding:15px}.obBody .grid,.obBody .two{grid-template-columns:100%}.obSearch{width:100%}.obSearch input{flex:1}.obPreview{padding:14px}#bp{padding:12px}#obRows table,#obRows tbody{display:block}#obRows thead{display:none}#obRows tr{display:grid;grid-template-columns:auto auto 1fr;padding:13px;align-items:center;border-bottom:1px solid var(--line)}#obRows tr td:nth-child(n){width:auto;padding:4px;border:0;white-space:normal;overflow-wrap:anywhere}#obRows td:nth-child(-n+2){grid-column:1/-1}#obRows td:nth-child(3):before{content:'Ordem ' }#obRows td:last-child .row{justify-content:flex-end}}
 </style>
 <body><div id="veil" onclick="document.body.classList.remove('open')"></div><aside></aside><header></header><main></main><dialog></dialog><div id="toast" role="status"></div>
 <script>
@@ -327,10 +378,13 @@ const pages=['Visão geral','Produtos','Vendas','Saldo','Assinaturas','Afiliados
 const symbols=['layout-dashboard','package','shopping-cart','wallet','repeat','users','graduation-cap','zap','blocks','settings']
 let page=0,period=14,pid=-1,tab=0,offset=0,visible=[],more=10,barMode=false
 function go(n){
+root.onpointerdown=null
+if(n!==7&&location.hash==='#order-bumps')history.replaceState(null,'',location.pathname)
+
 if(location.hash==='#clicktracking'||location.hash==='#integracoes')history.replaceState(null,'',n===8?'#integracoes':location.pathname)
 page=n;tab=offset=0;dlg.close();document.body.classList.remove('open');window.scrollTo(0,0)
 $('aside').innerHTML=`<div class=logo>${logo}Zentry Pay</div><nav>${[0,1,2,3,4,12,5,6,7,10,11,8,9].map(i=>({0:'<small>PRINCIPAL</small>',5:'<small>GESTÃO</small>',7:'<small>MARKETING</small>',9:'<small>CONTA</small>'}[i]||'')+btn(pages[i],'go('+i+')',symbols[i],i===page?'active':'')).join('')}</nav><div class=grow></div>${goalLink()}`
-$('header').innerHTML=ib('menu',"document.body.classList.toggle('open')",'Menu').replace('plain','plain mobile')+`<b class=desktop>${pages[n]}</b><div class=grow></div><span class="tag blue">Demonstração</span>`+ib('sun',"document.body.classList.toggle('light')",'Alternar tema')+ib('eye',"document.body.classList.toggle('mask')",'Ocultar valores')+ib('bell',`modal('Notificações','<p>Uma nova venda de demonstração foi aprovada.</p>')`,'Notificações')+btn('<span class=avatar>ZP</span><span class=hide-sm>Minha conta</span>'+I('chevron-down'),'account()','','plain')
+$('header').innerHTML=ib('menu',"document.body.classList.toggle('open')",'Menu').replace('plain','plain mobile')+`<b class=desktop>${n===7?'<span class=mut>Dashboard　›　Marketing　›　</span>Order Bumps':pages[n]}</b><div class=grow></div><span class="tag blue">Demonstração</span>`+ib('sun',"document.body.classList.toggle('light')",'Alternar tema')+ib('eye',"document.body.classList.toggle('mask')",'Ocultar valores')+ib('bell',`modal('Notificações','<p>Uma nova venda de demonstração foi aprovada.</p>')`,'Notificações')+btn('<span class=avatar>ZP</span><span class=hide-sm>Minha conta</span>'+I('chevron-down'),'account()','','plain')
 ;[dashboard,catalog,orders,balance,subscriptions,people,people,offers,integrations,profile,upsells,testimonials,achievements][n]()
 }
 function account(){modal('Minha conta','<div class=stack>'+btn('Meu perfil','go(9)','user')+btn('Meu saldo','go(3)','wallet')+btn('Minhas compras',`modal('Minhas compras','<p>Nenhuma compra nesta conta de demonstração.</p>')`,'shopping-bag')+'<a href="index.html">Sair</a></div>')}
@@ -478,7 +532,7 @@ ${s.position==='Após o resumo'?video:''}
 <form class="box buyer" autocomplete=off><h3>${I('user')} Identificação</h3>
 ${input('Nome completo','user')}${input('E-mail que receberá a compra','mail','email')}${p.confirm?input('Confirme o e-mail','mail','email'):''}${p.cpf?input('CPF','id-card','text','inputmode=numeric maxlength=14 pattern=".{14}"'):''}${input('(DDD) 90000-0000','phone','tel','maxlength=15 pattern=".{14,15}"')}
 <h3 style="margin-top:41px">${I('credit-card')} Forma de pagamento</h3><div class=pixTab>${I('dollar-sign')} PIX</div>
-${extras.length?'<div class=extras style="grid-template-columns:'+(s.layout==='Horizontal'?'repeat(2,minmax(0,1fr))':'1fr')+'">'+extras.map(b=>{let target=product(b.target);return `<label><input type=checkbox value="${priceOf(target)}"><b>${esc(b.title||target.name)}</b><span>${esc(b.description)}</span><strong>${+b.compare>priceOf(target)?'<s>'+money(b.compare)+'</s> ':''}+ ${money(priceOf(target))}${target.period!=='Única'?' • '+esc(target.period.toLowerCase()):''}</strong><em></em></label>`}).join('')+'</div>':''}
+${extras.length?'<div class=extras style="grid-template-columns:'+(s.layout==='Horizontal'?'repeat(2,minmax(0,1fr))':'1fr')+'">'+extras.map(b=>bumpCard(b)).join('')+'</div>':''}
 <div class=payment><div><b>Pagamento via Pix</b><p>Esta é uma demonstração. Use apenas dados fictícios.</p><p>Ao finalizar, você verá uma simulação sem gerar cobrança.</p>
 <div class=lines><div class=pair>Valor do produto<b>${money(base)}</b></div><div class=pair>Adicionais<b data-add></b></div><div class="pair last">Total à vista<b data-total></b></div></div></div>
 <button class=finish>${I('dollar-sign')} FINALIZAR COMPRA</button></div>
@@ -586,10 +640,72 @@ function profile(i=0){tab=i;root.innerHTML=head('Meu perfil','Use dados fictíci
 function editProfile(j){let [t,o]=Object.entries(groups[tab])[j];modal(t,'<form class=stack>'+Object.entries(o).map(([k,v],i)=>field(k,'k'+i,v)).join('')+save()+'</form>');$('dialog form').onsubmit=e=>{e.preventDefault();Object.keys(o).forEach((k,i)=>o[k]=e.target.elements[i].value);dlg.close();profile(tab)}}
 
 const pick=(t,k,v)=>`<label>${t}<select name="${k}" required>${options(v,false)}</select></label>`
-function offers(i=-1){let b=bumps[i]||{}
-root.innerHTML=head('Order bumps','Ofereça um produto complementar no checkout.')+`<div class=split><form id=bump class="card stack" style="margin:0" oninput="bPreview()"><h2>${i<0?'Nova oferta':'Editar oferta'}</h2><div class=two>${pick('Produto principal','source',b.source)}${pick('Produto ofertado','target',b.target??1)}</div>${field('Título da oferta','title',b.title)}${area('Descrição','description',b.description)}<div class=grid>${field('Preço de comparação','compare',b.compare,'number','min=0 step=.01')}${field('Ordem','order',b.order??0,'number','min=0')}${sel('Status','status',['Ativo','Inativo'],b.status)}</div><div class="row end">${btn('Cancelar','offers()')}<button class=primary>Salvar oferta</button></div></form><div class=card><h2>Prévia no checkout</h2><div id=bp class="card space data"></div></div></div>`+section('Minhas ofertas',table('Produto principal|Oferta|Ordem|Status|Ações',bumps.map((b,j)=>[nameOf(b.source),nameOf(b.target),esc(b.order),tag(b.status),'<div class=row>'+ib('pencil','offers('+j+')','Editar')+ib('trash-2','bumps.splice('+j+',1);persist();offers()','Excluir')+'</div>'])))
-bPreview();$('#bump').onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));if(o.source===o.target)return toast('Escolha dois produtos diferentes.');bumps[i<0?bumps.length:i]=o;persist();offers()}}
-function bPreview(){let b=Object.fromEntries(new FormData($('#bump'))),p=product(b.target);$('#bp').innerHTML=p?check(esc(b.title||p.name),'preview',false)+'<p>'+esc(b.description)+'</p>'+(b.compare?'<s>'+money(b.compare)+'</s> ':'')+tag('+ '+money(p.price)):''}
+Object.assign(icons,{"monitor-smartphone": "<svg class=\"lucide lucide-monitor-smartphone\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 14v4\" /> <path d=\"M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7\" /> <path d=\"M7 18h4\" /> <rect x=\"15\" y=\"9\" width=\"7\" height=\"12\" rx=\"2\" /> </svg>", "list": "<svg class=\"lucide lucide-list\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 5h.01\" /> <path d=\"M3 12h.01\" /> <path d=\"M3 19h.01\" /> <path d=\"M8 5h13\" /> <path d=\"M8 12h13\" /> <path d=\"M8 19h13\" /> </svg>", "corner-down-right": "<svg class=\"lucide lucide-corner-down-right\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m15 10 5 5-5 5\" /> <path d=\"M4 4v7a4 4 0 0 0 4 4h12\" /> </svg>", "search": "<svg class=\"lucide lucide-search\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" /> </svg>"})
+function bumpCard(b,preview=false){
+ const p=product(b.target),value=p?priceOf(p):0
+ const img=p?.pic?'<img class=cover src="'+esc(p.pic)+'" alt="">':'<div class=cover>'+logo+'</div>'
+ const title=b.title||p?.name||'Selecione o produto'
+ return `<label class=obMini>${img}<div><b>${esc(title)}</b><span>${esc(b.description||(preview?'A descrição da sua oferta aparecerá aqui.':''))}</span><strong>${+b.compare>value?'<s>'+money(b.compare)+'</s> ':''}+ ${money(value)}${p&&p.period!=='Única'?' • '+esc(p.period.toLowerCase()):''}</strong></div><input type=checkbox aria-label="Adicionar ${esc(title)}" value="${value}" ${p?'':'disabled'}></label>`
+}
+function offers(i=-1){
+ const b=bumps[i]||{},items=products.filter(p=>!p.trash)
+ history.replaceState(null,'','#order-bumps')
+ function picker(k,t,ph){
+ return `<div class=obPicker><div>${t}</div><button id="pick-${k}" type=button aria-expanded=false><span>${ph}</span>${I('chevron-down')}</button><div class=obMenu hidden><input type=search placeholder="Pesquisar produto..." aria-label="Pesquisar ${t}"><div>${items.filter(p=>k==='target'||p.main).map(p=>k==='source'?`<label><input type=checkbox name=source value="${p.id}" ${b.source==p.id?'checked':''}>${esc(p.name)}</label>`:`<button type=button data-id="${p.id}">${esc(p.name)}</button>`).join('')}<small hidden>Nenhum produto encontrado.</small></div></div></div>`
+ }
+ root.innerHTML=`<div class=ob>${head('Order Bumps','Aumente seu ticket médio oferecendo produtos complementares no checkout.')}
+ <div class=obPanel><div class="row obTop">${I(i<0?'plus':'pencil')} ${i<0?'Nova oferta':'Editar oferta'}</div>
+ <div class=obBody><form id=bump>
+ <div class=two>${picker('source','Produto principal (gatilho)','Selecione o(s) produto(s)...')}${picker('target','Produto ofertado (bump)','Pesquisar produto...')}</div>
+ ${field('Título chamativo da oferta (opcional)','title',b.title,'text','placeholder="Ex.: Leve também a planilha financeira completa!" maxlength=160')}
+ <label>Descrição persuasiva (opcional)<textarea name=description maxlength=1000 placeholder="Ex.: Adicione este item ao seu pedido agora com 50% de desconto.">${esc(b.description)}</textarea></label>
+ <div class=grid>${field('Preço de comparação','compare',b.compare,'number','min=0 step=.01 placeholder="R$ 97,00"')}${field('Ordem de exibição','order',b.order??0,'number','min=0 required')}<label>Status inicial<select name=status><option value=Ativo>Ativo (rodando)</option><option value=Inativo ${b.status==='Inativo'?'selected':''}>Inativo (pausado)</option></select></label></div>
+ <div class="row end obActions"><span class=grow role=alert style="color:#fa8291"></span>${btn('Cancelar','offers()')}<button class=primary>Salvar oferta</button></div></form>
+ <div class=obPreview><div class=row>${I('monitor-smartphone')} Como o cliente verá no checkout</div><div id=bp></div></div></div></div>
+ <div class="obPanel obList"><div class="pair obTop"><div class=row>${I('list')} Minhas ofertas</div><label class="row obSearch">${I('search')}<input type=search aria-label="Buscar oferta" placeholder="Buscar oferta..." oninput="bumpList()"></label></div><div id=obRows></div></div></div>`
+ let target=b.target??''
+ const f=$('#bump'),msg=f.querySelector('[role=alert]')
+ const selected=()=>new FormData(f).getAll('source')
+ function closeMenus(){f.querySelectorAll('.obMenu').forEach(m=>{m.hidden=true;m.previousElementSibling.setAttribute('aria-expanded','false')})}
+ root.onpointerdown=e=>{if(!e.target.closest('.obPicker'))closeMenus()}
+ f.onkeydown=e=>{if(e.key==='Escape')closeMenus();if(e.target.type==='search'&&e.key==='Enter')e.preventDefault()}
+ for(const k of ['source','target']){
+ const button=$('#pick-'+k),menu=button.nextElementSibling,q=menu.querySelector('input')
+ button.onclick=()=>{let open=menu.hidden;closeMenus();if(open){menu.hidden=false;button.setAttribute('aria-expanded','true');q.value='';q.oninput();q.focus()}}
+ q.oninput=()=>{let found=0;for(let el of menu.querySelectorAll('label,button')){el.hidden=!cleanName(el.textContent).includes(cleanName(q.value));if(!el.hidden)found++}menu.querySelector('small').hidden=!!found}
+ menu.querySelectorAll('button').forEach(el=>el.onclick=()=>{target=el.dataset.id;closeMenus();refresh();button.focus()})
+ }
+ function refresh(){
+ msg.textContent=''
+ let ids=selected(),p=target===''?null:product(target)
+ $('#pick-source span').textContent=ids.length?ids.map(id=>product(id).name).join(', '):'Selecione o(s) produto(s)...'
+ $('#pick-target span').textContent=p?.name||'Pesquisar produto...'
+ const bp=$('#bp'),style=product(ids[0])?.style||{}
+ for(let k of Object.keys(obColors))bp.style.setProperty('--'+k,style[k]||'')
+ bp.innerHTML=bumpCard({...Object.fromEntries(new FormData(f)),target:target===''?-1:target},true)
+ }
+ f.oninput=e=>{if(e.target.type!=='search')refresh()}
+ f.onsubmit=e=>{
+ e.preventDefault()
+ let ids=selected()
+ if(!ids.length||target===''||product(target)?.trash)return msg.textContent='Selecione o produto principal e a oferta.'
+ if(ids.includes(String(target)))return msg.textContent='O produto ofertado precisa ser diferente do principal.'
+ if(bumps.some((v,j)=>j!==i&&ids.includes(String(v.source))&&v.target==target))return msg.textContent='Essa combinação já existe em Minhas ofertas.'
+ const entries=ids.map(source=>({...Object.fromEntries(new FormData(f)),source,target}))
+ bumps.splice(i<0?bumps.length:i,i<0?0:1,...entries)
+ if(persist())toast('Oferta salva neste navegador.')
+ offers()
+ }
+ refresh();bumpList();scrollTo(0,0)
+}
+function bumpList(){
+ const q=cleanName($('.obSearch input').value)
+ const rows=bumps.map((b,j)=>({b,j})).filter(({b})=>cleanName([product(b.source)?.name,product(b.target)?.name,b.title,b.description].join(' ')).includes(q)).sort((a,b)=>a.b.order-b.b.order)
+ $('#obRows').innerHTML=table('Quando comprar|Oferecer|Ordem|Status|Ações',rows.map(({b,j})=>[nameOf(b.source),'<div class=row>'+I('corner-down-right')+nameOf(b.target)+'</div>',esc(b.order),tag(b.status),'<div class=row>'+ib('pencil','offers('+j+')','Editar oferta')+ib('trash-2','deleteBump('+j+')','Excluir oferta')+'</div>']))
+}
+function deleteBump(j){
+ modal('Excluir oferta?',`<p>${nameOf(bumps[j].source)} → ${nameOf(bumps[j].target)}</p><div class="row end space">${btn('Cancelar','dlg.close()')}${btn('Excluir','bumps.splice('+j+',1);persist();dlg.close();offers()','trash-2','primary')}</div>`)
+}
 let funnels=[],reviews=[],configs={}
 try{({funnels,reviews,configs}=JSON.parse(localStorage.zentryMarketing))}catch{}
 function sync(){try{localStorage.zentryMarketing=JSON.stringify({funnels,reviews,configs})}catch{toast('Alterações apenas nesta sessão. Limite de armazenamento atingido.')}}
@@ -798,6 +914,7 @@ function openRoute(){
  if(location.hash==='#conquistas'||location.hash==='#premios'){go(12);if(location.hash==='#premios')achievements(true);return}
  if(location.hash==='#clicktracking'){go(8);clickPage();return}
  if(location.hash==='#integracoes'){go(8);return}
+ if(location.hash==='#order-bumps'){go(7);return}
  const styleRoute=location.hash.match(/^#editor-(\d+)$/)
  if(styleRoute&&product(+styleRoute[1])){go(1);edit(+styleRoute[1]);editor(1);studio();return}
 
